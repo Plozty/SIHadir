@@ -1,0 +1,541 @@
+/* Hiasan, latar belakang, dan tampilan HP */
+/* kartu dashboard ringkas (flex) */
+.st {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.st > .card {
+  flex: 1 1 170px;
+  max-width: 240px;
+  padding: 12px 16px;
+}
+.sc b {
+  font-size: 22px;
+}
+.sc .ic {
+  width: 38px;
+  height: 38px;
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+}
+.grid > .card {
+  flex: 1 1 270px;
+  max-width: 420px;
+  padding: 16px;
+}
+.wrap > :last-child {
+  flex: 0 0 auto;
+}
+.hero {
+  padding: 18px 22px;
+}
+.cam video,
+.cam img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 8px;
+  background: #000;
+}
+.gal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.gal figure {
+  margin: 0;
+  width: 120px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.gal img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  cursor: zoom-in;
+}
+.gal img.z {
+  position: fixed;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  background: #000;
+  z-index: 90;
+  cursor: zoom-out;
+}
+/* login: desain awal, dipercantik */
+.lh {
+  background:
+    radial-gradient(circle at 20% 15%, #3b82f6, transparent 45%),
+    radial-gradient(circle at 90% 30%, rgba(139, 92, 246, 0.55), transparent 45%),
+    linear-gradient(135deg, #172554, #1d4ed8);
+}
+.lh:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.5px) 0 0/22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+.lh > * {
+  z-index: 1;
+}
+.lh h1 {
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+.fc {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.fc:hover {
+  transform: translateX(8px);
+  background: rgba(255, 255, 255, 0.2);
+}
+.fc > svg {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d4ed8;
+}
+.lr {
+  background:
+    radial-gradient(circle at 100% 0, var(--prl), transparent 55%),
+    radial-gradient(circle at 0 100%, var(--prl), transparent 55%);
+}
+.lc {
+  max-width: 430px;
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 24px;
+  padding: 34px 32px;
+  box-shadow: 0 24px 60px rgba(30, 60, 140, 0.16);
+}
+.lc input,
+.lc select {
+  border-radius: 12px;
+}
+.lc .btn.bg {
+  border-radius: 12px;
+  background: linear-gradient(120deg, #1d4ed8, #6d5df6);
+  box-shadow: 0 10px 24px rgba(59, 80, 230, 0.35);
+}
+@media (max-width: 600px) {
+  .lr {
+    padding: 18px;
+  }
+  .lc {
+    padding: 26px 20px;
+  }
+}
+
+.lh {
+  padding: 40px 56px;
+  gap: 20px;
+}
+.lh h1 {
+  font-size: clamp(32px, 3.4vw, 46px);
+}
+.pra {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 480px;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: #fff;
+  color: #0f1f45;
+  box-shadow: 0 24px 50px rgba(5, 10, 50, 0.4);
+  animation: apung 5s ease-in-out infinite;
+}
+.pra b,
+.pra small {
+  display: block;
+}
+.pra b {
+  font-size: 16px;
+}
+.pra small {
+  color: #5b6b8c;
+  font-size: 12.5px;
+}
+.pra em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: #e6f6ee;
+  color: #0b7a55;
+  font: 700 13px/1.6 inherit;
+  font-family: inherit;
+}
+.rad {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf1ff;
+}
+.rad i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #3b82f6;
+  animation: denyut 2.4s ease-out infinite;
+}
+.rad i + i {
+  animation-delay: 1.2s;
+}
+.rad span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+@keyframes apung {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes denyut {
+  from {
+    transform: scale(0.45);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+.mh {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #1d4ed8, #6d5df6);
+  color: #fff;
+}
+.mh b,
+.mh small {
+  display: block;
+}
+.mh b {
+  font-size: 20px;
+}
+@media (max-width: 900px) {
+  .mh {
+    display: flex;
+  }
+}
+@media (max-height: 820px) {
+  .fc {
+    padding: 9px 14px;
+    margin-bottom: 8px;
+  }
+  .pra {
+    padding: 12px 18px;
+  }
+  .rad {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+.lh {
+  background:
+    url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20260%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%20200L170%20140L260%20165L430%2040L465%2052L490%2042L660%20170L800%20130V260H0Z%27%20fill%3D%27%230b1f5c%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M0%20205q100-28%20200%200t200%200t200%200t200%200V260H0Z%27%20fill%3D%27%2338bdf8%27%20opacity%3D%27.28%27/%3E%3Cpath%20d%3D%27M0%20228q100-24%20200%200t200%200t200%200t200%200V260H0Z%27%20fill%3D%27%230ea5e9%27%20opacity%3D%27.4%27/%3E%3C/svg%3E')
+      bottom/100% 38% no-repeat,
+    radial-gradient(
+      circle at 82% 14%,
+      rgba(253, 224, 71, 0.95) 0 34px,
+      rgba(253, 186, 116, 0.35) 35px,
+      transparent 150px
+    ),
+    linear-gradient(165deg, #0f1b5c, #1d4ed8 55%, #7c6cf6);
+}
+.lh:before {
+  display: none;
+}
+.lr {
+  background:
+    radial-gradient(circle at 90% 8%, rgba(124, 108, 246, 0.28), transparent 38%),
+    radial-gradient(circle at 8% 92%, rgba(14, 165, 233, 0.28), transparent 40%),
+    linear-gradient(var(--ln) 1px, transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg, var(--ln) 1px, transparent 1px) 0 0/34px 34px,
+    var(--bg);
+}
+
+/* === Polesan visual: susunan dan warna asli dipertahankan === */
+.app .mn {
+  background:
+    radial-gradient(900px 420px at 100% 0, rgba(109, 93, 246, 0.14), transparent 70%),
+    radial-gradient(700px 420px at 0 100%, rgba(37, 99, 235, 0.1), transparent 70%);
+}
+.app .sb {
+  background:
+    radial-gradient(260px 220px at 0 0, rgba(125, 110, 255, 0.55), transparent),
+    linear-gradient(180deg, #1e40af, #172b6b);
+}
+.app .nv {
+  border-radius: 14px;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.app .nv:not(.on):hover {
+  transform: translateX(4px);
+}
+.app .nv.on {
+  box-shadow: 0 8px 18px rgba(5, 12, 50, 0.35);
+}
+.app .hero {
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 230px 28px 32px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #1d4ed8, #6d5df6 70%, #8b5cf6);
+  box-shadow: 0 18px 36px -12px rgba(79, 70, 229, 0.55);
+}
+.app .hero h2 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  margin: 0 0 6px;
+}
+.app .hero .mu {
+  color: #e5e9ff;
+  font-size: 15px;
+}
+.app .hero:before {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 200px;
+  height: 120px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='20' y='22' width='92' height='84' rx='12' fill='white' fill-opacity='.14'/%3E%3Cpath d='M20 46h92M42 14v16M90 14v16M42 76l14 14 32-30'/%3E%3Cpath d='M112 46l38-18 38 18-38 18z' fill='white' fill-opacity='.22'/%3E%3Cpath d='M128 56v24c12 11 32 11 44 0V56M188 46v28'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.app .st {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+.app .st > .card {
+  --k: #2563eb;
+  max-width: none;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--k) 28%, var(--ln));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--k) 15%, var(--sf)), var(--sf) 75%);
+}
+.app .st > .card:nth-child(2) {
+  --k: #0d9488;
+}
+.app .st > .card:nth-child(3) {
+  --k: #d97706;
+}
+.app .st > .card:nth-child(4) {
+  --k: #e11d48;
+}
+.app .st .card .ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--k);
+  color: #fff;
+  box-shadow: 0 8px 16px -6px var(--k);
+}
+.app .st .ic svg {
+  width: 24px;
+  height: 24px;
+}
+.app .sc b {
+  font-size: 28px;
+}
+.app .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+.app .grid > .card {
+  max-width: none;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--a) 13%, var(--sf)), var(--sf) 90px);
+}
+.app .grid > .card:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--a), color-mix(in srgb, var(--a) 45%, #fff));
+}
+.app .grid > .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 32px -14px color-mix(in srgb, var(--a) 60%, transparent);
+}
+.app .card {
+  border-radius: 20px;
+}
+.app .card.act {
+  border: 2px solid #3b82f6;
+  box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.14);
+}
+.app .pb {
+  height: 11px;
+}
+.app .pb > * {
+  border-radius: 9px;
+}
+.app .btn {
+  border-radius: 12px;
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+.app .mn .btn:not(.o):not(.d):not(.dg) {
+  background: linear-gradient(120deg, #1d4ed8, #6d5df6);
+  color: #fff;
+}
+.app .mn .btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.app .btn:focus-visible,
+.app .nv:focus-visible {
+  outline: 3px solid #f5b93b;
+  outline-offset: 2px;
+}
+.app th {
+  background: var(--prl);
+}
+.app tbody tr:hover td {
+  background: color-mix(in srgb, var(--pr) 9%, var(--sf));
+}
+.app .bd {
+  border-radius: 20px;
+}
+.app .em {
+  border: 2px dashed var(--ln);
+  border-radius: 18px;
+  padding: 32px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .app .hero {
+    min-height: 0;
+    padding: 22px 20px;
+  }
+  .app .hero:before {
+    width: 110px;
+    right: -12px;
+    top: auto;
+    bottom: -10px;
+    transform: none;
+    opacity: 0.3;
+  }
+  .app .st {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .app .st > .card {
+    padding: 12px;
+    gap: 10px;
+  }
+  .app .st .card .ic {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .app .sc b {
+    font-size: 19px;
+  }
+  .app .nv:not(.on):hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app * {
+    transition: none !important;
+  }
+}
+
+/* === Latar belakang dashboard === */
+.app .mn {
+  background:
+    url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%232563EB%27%20fill-opacity%3D%27.10%27%20d%3D%27M0%2090C200%2020%20400%20180%20650%20110S1000%2030%201200%2090V200H0z%27/%3E%3Cpath%20fill%3D%27%237C3AED%27%20fill-opacity%3D%27.10%27%20d%3D%27M0%20150C250%2080%20450%20200%20750%20140S1050%20110%201200%20150V200H0z%27/%3E%3C/svg%3E')
+      bottom center/100% 220px no-repeat,
+    url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%20fill%3D%27none%27%20stroke%3D%27%234F6BE0%27%20stroke-opacity%3D%27.2%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M18%2040l26-12%2026%2012-26%2012zM30%2047v14c8%207%2020%207%2028%200V47M70%2040v18%27/%3E%3Cpath%20d%3D%27M140%2030q14-8%2026%200q12-8%2026%200v34q-14-8-26%200q-12-8-26%200zM166%2030v34%27/%3E%3Crect%20x%3D%2730%27%20y%3D%27134%27%20width%3D%2744%27%20height%3D%2740%27%20rx%3D%278%27/%3E%3Cpath%20d%3D%27M30%20146h44M42%20128v12M62%20128v12M42%20160l7%207%2013-13%27/%3E%3Ccircle%20cx%3D%27160%27%20cy%3D%27150%27%20r%3D%2722%27/%3E%3Cpath%20d%3D%27M160%20138v12l9%206%27/%3E%3Cpath%20d%3D%27M108%2096h10M113%2091v10M200%20108h.1M100%20196h.1M104%2020h.1%27/%3E%3C/svg%3E')
+      0 0/220px,
+    radial-gradient(620px 460px at 100% 0, rgba(124, 58, 237, 0.24), transparent 70%),
+    radial-gradient(560px 480px at 0 45%, rgba(37, 99, 235, 0.2), transparent 70%),
+    radial-gradient(520px 420px at 85% 85%, rgba(13, 148, 136, 0.18), transparent 70%),
+    var(--bg);
+}
+.app .wrap {
+  padding-bottom: 90px;
+}
+
+/* === Kotak foto & pilihan Daring/Luring === */
+.app button.fp.foto {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+}
+.app button.fp.foto img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  margin: 0;
+  border-radius: 10px;
+  background: #000;
+}
+.app button.fp.foto.ok {
+  flex-wrap: wrap;
+}
+.pl:has(input[name='md']) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pl:has(input[name='md']) label,
+.pl:has(input[name='md']) span {
+  width: 100%;
+  margin: 0;
+}

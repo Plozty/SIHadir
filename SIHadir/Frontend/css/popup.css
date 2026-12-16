@@ -1,0 +1,263 @@
+/* Pop up dan kotak unggah file */
+/* pop up */
+.mo {
+  background: rgba(10, 18, 48, 0.62);
+  backdrop-filter: blur(7px);
+  animation: pudar 0.2s;
+}
+.md {
+  border-radius: 24px;
+  border: 1px solid var(--ln);
+  animation: muncul 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+@keyframes pudar {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+}
+.ch1 {
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  padding: 22px 24px;
+  flex: none;
+}
+.ch1:after {
+  content: '';
+  position: absolute;
+  right: 30px;
+  top: -70px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+.ch1 > div:not(.mi) {
+  flex: 1;
+  min-width: 0;
+}
+.ch1 h2 {
+  margin: 0;
+}
+.mi {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.mi svg {
+  width: 26px;
+  height: 26px;
+}
+.cx {
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.cx:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: rotate(90deg);
+}
+.md.bhy .ch1 {
+  background: linear-gradient(120deg, #b42323, #e0524a);
+}
+.cft {
+  background: color-mix(in srgb, var(--prl) 45%, var(--sf));
+  flex: none;
+}
+.cft .btn {
+  border-radius: 12px;
+  padding-inline: 22px;
+}
+.cb .row.sp {
+  background: var(--prl);
+  border: 0 !important;
+  border-radius: 14px;
+  padding: 12px 14px !important;
+  margin-bottom: 10px;
+}
+.nx {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--prl);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.nx b {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--pr);
+  min-width: 52px;
+  text-align: center;
+}
+.tm {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin: 12px 0 18px;
+}
+.tm span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px dashed var(--ln);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.tm .sdh {
+  background: var(--okb);
+  color: var(--ok);
+  border: 0;
+}
+.tm .skr {
+  background: #1d4ed8;
+  color: #fff;
+  border: 0;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+}
+.ok-md {
+  text-align: center;
+  padding: 32px 26px 24px;
+  max-width: 380px;
+}
+.ok-md svg {
+  width: 92px;
+  height: 92px;
+  fill: none;
+  stroke: #16a34a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ok-md path {
+  stroke-dasharray: 60;
+  animation: gores 0.55s 0.15s ease-out backwards;
+}
+@keyframes gores {
+  from {
+    stroke-dashoffset: 60;
+  }
+}
+.ok-md h2 {
+  font-size: 22px;
+  margin: 12px 0 4px;
+}
+.ok-md .btn {
+  width: 100%;
+  margin-top: 18px;
+}
+.rwh {
+  margin-bottom: 16px;
+}
+.fx {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.fp {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 2px dashed var(--ln);
+  border-radius: 14px;
+  background: var(--sf);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.fp:hover,
+.fp.dg {
+  border-color: var(--pr);
+  background: var(--prl);
+}
+.fp svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: var(--pr);
+}
+.fpt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fpt b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fpt small {
+  color: var(--mut);
+  font-size: 12px;
+}
+.fpb {
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--pr);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  flex: none;
+}
+.fp.ok {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--okb);
+}
+.fp:has(+ .fx.inv) {
+  border-color: var(--er);
+}
+.fp:has(+ .fx:focus-visible) {
+  outline: 2px solid var(--pr);
+  outline-offset: 2px;
+}
+.nv {
+  position: relative;
+}
+.nb {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--er);
+  color: #fff;
+  font: 700 11px/20px system-ui;
+  text-align: center;
+  font-style: normal;
+}
+@media (max-width: 600px) {
+  .nb {
+    position: absolute;
+    top: 0;
+    right: calc(50% - 26px);
+    margin: 0;
+  }
+  .fpb {
+    display: none;
+  }
+}
+.zt {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
